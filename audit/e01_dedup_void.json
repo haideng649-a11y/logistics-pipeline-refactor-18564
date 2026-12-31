@@ -1,0 +1,16 @@
+{
+  "stage": "E01",
+  "timestamp_utc": "2026-12-31T00:54:23Z",
+  "wb_9551_a_expected_net_pallets": 3,
+  "wb_9551_a_expected_net_weight_kg": 1800,
+  "positive": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_ms": 48929
+  },
+  "negative_broken_baseline": {
+    "failed_as_expected": true,
+    "exit_code": 1,
+    "duration_ms": 29293
+  }
+}

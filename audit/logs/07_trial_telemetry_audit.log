@@ -1,0 +1,16 @@
+# Logistics Pipeline Refactor (#18564) Verification Log: 07_trial_telemetry_audit.log
+# Generated UTC: 2026-12-31T01:16:48Z
+
+=== TRIAL_TELEMETRY_AUDIT_POSITIVE ===
+COMMAND: /usr/local/bin/python3 scripts/audit_trial.py --trace-file audit/model_trial.jsonl
+EXIT_CODE: 0
+DURATION_MS: 98
+--- OUTPUT ---
+{"blind_llm_trial_records": 0, "events_count": 5, "measured_external_connect_attempts": 0, "milestones_covered": ["M1", "M2", "M3", "M4", "M5"], "status": "PASS", "total_tokens_in": 0, "total_tokens_out": 0, "total_wait_ms": 109218}
+
+=== TRIAL_TELEMETRY_AUDIT_NEGATIVE ===
+COMMAND: audit_trial.py
+EXIT_CODE: 1
+DURATION_MS: 119
+--- OUTPUT ---
+TRAJECTORY_AUDIT_FAILED: Line 5 missing mandatory field 'tokens_in'

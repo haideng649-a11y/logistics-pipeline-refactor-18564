@@ -1,0 +1,9 @@
+# Logistics Pipeline Refactor (#18564) Verification Log: 04_mutation_gate.log
+# Generated UTC: 2026-12-31T01:12:15Z
+
+=== E06_MUTATION_CAMPAIGN ===
+COMMAND: /usr/local/bin/python3 scripts/run_mutation.py --min-mutants 28 --min-kill-rate 0.90 --output /app/audit/mutation_report.json
+EXIT_CODE: 0
+DURATION_MS: 646314
+--- OUTPUT ---
+{"gate_passed": true, "harness_error_mutants": 0, "kill_rate": 1.0, "killed_mutants": 30, "survived_mutants": 0, "targeted_business_killed": "8/8", "total_mutants": 30}

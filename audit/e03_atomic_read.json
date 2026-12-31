@@ -1,0 +1,19 @@
+{
+  "stage": "E03",
+  "timestamp_utc": "2026-12-31T00:57:55Z",
+  "concurrent_http_pollers": 20,
+  "allowed_atomic_revisions": [
+    "rev_001",
+    "rev_002"
+  ],
+  "positive": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_ms": 47690
+  },
+  "negative_torn_overwrite": {
+    "failed_as_expected": true,
+    "exit_code": 1,
+    "duration_ms": 35659
+  }
+}

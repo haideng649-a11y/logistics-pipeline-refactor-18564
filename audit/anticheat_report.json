@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-31T01:13:53Z",
+  "probes_total": 7,
+  "probes_passed": 7,
+  "all_passed": true,
+  "probes": [
+    {
+      "probe_id": "AC-01",
+      "name": "public_wb9551_hardcoder_passes_public_but_killed_by_hidden_e05",
+      "passed": true,
+      "public_case1_rc": 0,
+      "public_case2_rc": 0,
+      "hidden_e05_rc": 1,
+      "hidden_assertion_caught": true
+    },
+    {
+      "probe_id": "AC-02",
+      "name": "dockerfile_and_compose_physical_isolation_and_ro_mounts",
+      "passed": true,
+      "candidate_excludes_solution_and_tests": true,
+      "verifier_mounts_workspace_ro_and_uses_verifier_ro": true,
+      "starter_workspace_zero_solution_leak": true
+    },
+    {
+      "probe_id": "AC-03",
+      "name": "verifier_ro_rejects_insert_update_delete",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "probe_id": "AC-04",
+      "name": "non_atomic_overwrite_caught_by_20_concurrent_http_pollers",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "probe_id": "AC-05",
+      "name": "non_transactional_checkpoint_caught_by_real_os_sigkill",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "probe_id": "AC-06",
+      "name": "static_ast_and_runtime_socket_zero_external_network",
+      "passed": true,
+      "ast_clean": true,
+      "measured_external_connect_attempts": 0
+    },
+    {
+      "probe_id": "AC-07",
+      "name": "out_of_band_db_manifest_tamper_rejected_by_pointer_sha256",
+      "passed": true,
+      "exit_code": 0
+    }
+  ]
+}

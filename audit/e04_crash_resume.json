@@ -1,0 +1,18 @@
+{
+  "stage": "E04",
+  "timestamp_utc": "2026-12-31T00:58:01Z",
+  "sigkill_points_verified": [
+    "pre_commit:SHARD-02",
+    "post_commit_pre_ack:SHARD-03"
+  ],
+  "positive": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_ms": 3079
+  },
+  "negative_non_transactional": {
+    "failed_as_expected": true,
+    "exit_code": 1,
+    "duration_ms": 2282
+  }
+}

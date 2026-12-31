@@ -1,0 +1,16 @@
+# Logistics Pipeline Refactor (#18564) Verification Log: 06_milestones_dag.log
+# Generated UTC: 2026-12-31T01:16:13Z
+
+=== MILESTONE_DAG_POSITIVE ===
+COMMAND: /usr/local/bin/python3 scripts/check_milestones.py --execute-against-reference
+EXIT_CODE: 0
+DURATION_MS: 139857
+--- OUTPUT ---
+{"edges_count": 5, "executed_against_reference": ["M1", "M2", "M3", "M4", "M5"], "nodes_count": 5, "status": "PASS", "topological_order": ["M1", "M2", "M3", "M4", "M5"]}
+
+=== MILESTONE_DAG_NEGATIVE_DELETED_M4 ===
+COMMAND: check_milestones.py
+EXIT_CODE: 1
+DURATION_MS: 205
+--- OUTPUT ---
+MILESTONE_CHECK_FAILED: checkpoints.json missing milestone definitions: ['M4']

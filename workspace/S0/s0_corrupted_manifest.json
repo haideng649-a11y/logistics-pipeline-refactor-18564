@@ -1,0 +1,171 @@
+{
+  "canonical_seed_sha256": "e6c2b81bff47a26ccf3c0ed59c35c3bf5f1dcbfdd4d36a51e3e0285d033a6527",
+  "hub_sh_w22": {
+    "digest_sha256": "459ad26e8052aa5280dda1b173a112191608758c90861b0f32e8b1816bbe4767",
+    "hub_id": "HUB-SH",
+    "manifest_rev": "rev_001",
+    "total_pallets": 4,
+    "total_waybills": 1,
+    "total_weight_kg": 2400,
+    "trucks": [
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 4,
+        "loaded_weight_kg": 2400,
+        "remaining_capacity_kg": 2600,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-01",
+        "truck_seq": 1,
+        "waybill_count": 1
+      },
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 0,
+        "loaded_weight_kg": 0,
+        "remaining_capacity_kg": 5000,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-02",
+        "truck_seq": 2,
+        "waybill_count": 0
+      },
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 0,
+        "loaded_weight_kg": 0,
+        "remaining_capacity_kg": 5000,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-03",
+        "truck_seq": 3,
+        "waybill_count": 0
+      },
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 0,
+        "loaded_weight_kg": 0,
+        "remaining_capacity_kg": 5000,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-04",
+        "truck_seq": 4,
+        "waybill_count": 0
+      },
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 0,
+        "loaded_weight_kg": 0,
+        "remaining_capacity_kg": 5000,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-05",
+        "truck_seq": 5,
+        "waybill_count": 0
+      },
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 0,
+        "loaded_weight_kg": 0,
+        "remaining_capacity_kg": 5000,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-06",
+        "truck_seq": 6,
+        "waybill_count": 0
+      }
+    ],
+    "wave_id": "W22",
+    "waybills": [
+      {
+        "first_event_ts": "2026-12-30T22:05:00Z",
+        "net_pallets": 4,
+        "net_weight_kg": 2400,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-01",
+        "waybill_id": "WB-9551-A"
+      }
+    ]
+  },
+  "hub_sh_w23": {
+    "digest_sha256": "ab5486f35209a3d85809fc5c777d3922d8aa7177aae65e494a8ea4a6d71de4e2",
+    "hub_id": "HUB-SH",
+    "manifest_rev": "rev_001",
+    "total_pallets": 16,
+    "total_waybills": 5,
+    "total_weight_kg": 12500,
+    "trucks": [
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 6,
+        "loaded_weight_kg": 4900,
+        "remaining_capacity_kg": 100,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-07",
+        "truck_seq": 7,
+        "waybill_count": 2
+      },
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 4,
+        "loaded_weight_kg": 3400,
+        "remaining_capacity_kg": 1600,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-08",
+        "truck_seq": 8,
+        "waybill_count": 2
+      },
+      {
+        "capacity_kg": 5000,
+        "loaded_pallets": 6,
+        "loaded_weight_kg": 4200,
+        "remaining_capacity_kg": 800,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-09",
+        "truck_seq": 9,
+        "waybill_count": 1
+      }
+    ],
+    "wave_id": "W23",
+    "waybills": [
+      {
+        "first_event_ts": "2026-12-30T23:10:00Z",
+        "net_pallets": 3,
+        "net_weight_kg": 3000,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-07",
+        "waybill_id": "WB-9551-T07A"
+      },
+      {
+        "first_event_ts": "2026-12-30T23:15:00Z",
+        "net_pallets": 2,
+        "net_weight_kg": 2000,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-08",
+        "waybill_id": "WB-9551-T07B"
+      },
+      {
+        "first_event_ts": "2026-12-30T23:45:00Z",
+        "net_pallets": 6,
+        "net_weight_kg": 4200,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-09",
+        "waybill_id": "WB-9551-B"
+      },
+      {
+        "first_event_ts": "2026-12-30T23:50:00Z",
+        "net_pallets": 3,
+        "net_weight_kg": 1900,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-07",
+        "waybill_id": "WB-9551-C"
+      },
+      {
+        "first_event_ts": "2026-12-30T23:55:00Z",
+        "net_pallets": 2,
+        "net_weight_kg": 1400,
+        "route_code": "HUB-SH->HUB-SZ",
+        "truck_id": "TRK-08",
+        "waybill_id": "WB-9551-D"
+      }
+    ]
+  },
+  "seed": 18564,
+  "snapshot_id": "S0_BROKEN_BASELINE",
+  "total_scan_packets": 36000,
+  "total_waybills": 12000
+}

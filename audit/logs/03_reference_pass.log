@@ -1,0 +1,122 @@
+# Logistics Pipeline Refactor (#18564) Verification Log: 03_reference_pass.log
+# Generated UTC: 2026-12-31T01:01:29Z
+
+=== APPLY_SOLUTION_SOLVE_SH ===
+COMMAND: bash solution/solve.sh
+EXIT_CODE: 0
+DURATION_MS: 18199
+--- OUTPUT ---
+REFERENCE_SOLUTION_APPLIED=1
+
+=== FULL_HARBOR_TEST_SH ===
+COMMAND: bash tests/test.sh
+EXIT_CODE: 0
+DURATION_MS: 96593
+--- OUTPUT ---
+.............                                                            [100%]
+HARBOR_REWARD=1
+
+=== MILESTONE_M1 ===
+COMMAND: bash milestones/check_m1.sh
+EXIT_CODE: 0
+DURATION_MS: 15962
+--- OUTPUT ---
+MILESTONE_M1_PASSED=1
+
+test_idempotent_duplicate_scan_in_and_duplicate_scan_void (tests.test_e01_dedup_and_void.TestE01DedupAndVoid.test_idempotent_duplicate_scan_in_and_duplicate_scan_void)
+Retrying both SCAN_IN and SCAN_VOID with identical payloads must be strictly idempotent. ... ok
+test_out_of_order_void_cross_hour_void_full_void_and_orphan_void (tests.test_e01_dedup_and_void.TestE01DedupAndVoid.test_out_of_order_void_cross_hour_void_full_void_and_orphan_void)
+Out-of-order SCAN_VOID arriving before SCAN_IN, cross-hour SCAN_VOID, full 100% void, ... ok
+test_public_case1_wb_9551_a_dedup_and_void_1800kg (tests.test_e01_dedup_and_void.TestE01DedupAndVoid.test_public_case1_wb_9551_a_dedup_and_void_1800kg)
+Case 1 (WB-9551-A): 4x600=2400kg SCAN_IN (seq 101) + dup seq 101 + tampered 9999kg conflict ... ok
+test_same_key_conflicting_payload_quarantine_and_input_validation (tests.test_e01_dedup_and_void.TestE01DedupAndVoid.test_same_key_conflicting_payload_quarantine_and_input_validation)
+Conflicting payload on same (waybill_id, scan_seq, event_type) must be quarantined; ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 15.662s
+
+OK
+
+=== MILESTONE_M2 ===
+COMMAND: bash milestones/check_m2.sh
+EXIT_CODE: 0
+DURATION_MS: 19527
+--- OUTPUT ---
+MILESTONE_M2_PASSED=1
+
+test_full_12000_waybills_conservation_and_unsplittable_invariant (tests.test_e02_late_overflow_and_boundary.TestE02LateOverflowAndBoundary.test_full_12000_waybills_conservation_and_unsplittable_invariant)
+Every wave across all 12,000 seeded waybills and 36,000 scan events must obey: ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 19.226s
+
+OK
+
+=== MILESTONE_M3 ===
+COMMAND: bash milestones/check_m3.sh
+EXIT_CODE: 0
+DURATION_MS: 25713
+--- OUTPUT ---
+MILESTONE_M3_PASSED=1
+
+test_oversized_waybill_rejected_and_noop_recompute_keeps_revision (tests.test_e02_late_overflow_and_boundary.TestE02LateOverflowAndBoundary.test_oversized_waybill_rejected_and_noop_recompute_keeps_revision)
+Single waybill > 5000 kg must raise OversizedWaybillError, and no-op recompute must not inflate rev. ... ok
+test_tampered_manifest_row_detected_against_pointer_digest (tests.test_e03_atomic_pointer_concurrency.TestE03AtomicPointerConcurrency.test_tampered_manifest_row_detected_against_pointer_digest)
+Out-of-band tampering with manifest_waybill_items must fail pointer digest verification. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 25.362s
+
+OK
+
+=== MILESTONE_M4 ===
+COMMAND: bash milestones/check_m4.sh
+EXIT_CODE: 0
+DURATION_MS: 24762
+--- OUTPUT ---
+MILESTONE_M4_PASSED=1
+
+test_public_case2_boundary_trk07_and_late_overflow_rev002 (tests.test_e02_late_overflow_and_boundary.TestE02LateOverflowAndBoundary.test_public_case2_boundary_trk07_and_late_overflow_rev002)
+Case 2 (HUB-SH W23): ... ok
+test_cross_hour_scan_void_backfill_recomputes_origin_wave (tests.test_e04_crash_sigkill_resume.TestE04CrashSigkillResume.test_cross_hour_scan_void_backfill_recomputes_origin_wave)
+A SCAN_VOID arriving in a later hour (W20) for a W19 SCAN_IN must recompute origin wave W19. ... ok
+test_sigkill_pre_commit_shard2_and_post_commit_pre_ack_shard3_exact_idempotency (tests.test_e04_crash_sigkill_resume.TestE04CrashSigkillResume.test_sigkill_pre_commit_shard2_and_post_commit_pre_ack_shard3_exact_idempotency)
+Send real OS SIGKILL (-9) to worker subprocess: ... /app/tests/test_e04_crash_sigkill_resume.py:234: ResourceWarning: unclosed file <_io.BufferedReader name=3>
+  rc1 = _spawn_worker_and_sigkill_at(db_url, redis_url, tmp_dir, "pre_commit", "SHARD-02")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/app/tests/test_e04_crash_sigkill_resume.py:234: ResourceWarning: unclosed file <_io.BufferedReader name=5>
+  rc1 = _spawn_worker_and_sigkill_at(db_url, redis_url, tmp_dir, "pre_commit", "SHARD-02")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/app/tests/test_e04_crash_sigkill_resume.py:255: ResourceWarning: unclosed file <_io.BufferedReader name=3>
+  rc2 = _spawn_worker_and_sigkill_at(db_url, redis_url, tmp_dir, "post_commit_pre_ack", "SHARD-03")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/app/tests/test_e04_crash_sigkill_resume.py:255: ResourceWarning: unclosed file <_io.BufferedReader name=5>
+  rc2 = _spawn_worker_and_sigkill_at(db_url, redis_url, tmp_dir, "post_commit_pre_ack", "SHARD-03")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 24.229s
+
+OK
+
+=== MILESTONE_M5 ===
+COMMAND: bash milestones/check_m5.sh
+EXIT_CODE: 0
+DURATION_MS: 23254
+--- OUTPUT ---
+MILESTONE_M5_PASSED=1
+
+test_20_concurrent_http_pollers_observe_only_atomic_rev001_or_rev002 (tests.test_e03_atomic_pointer_concurrency.TestE03AtomicPointerConcurrency.test_20_concurrent_http_pollers_observe_only_atomic_rev001_or_rev002)
+During active backfill recomputation (rev_001 -> rev_002), 20 concurrent HTTP polling ... ok
+test_tampered_manifest_row_detected_against_pointer_digest (tests.test_e03_atomic_pointer_concurrency.TestE03AtomicPointerConcurrency.test_tampered_manifest_row_detected_against_pointer_digest)
+Out-of-band tampering with manifest_waybill_items must fail pointer digest verification. ... ok
+test_hidden_randomized_prefixes_weights_voids_and_late_overflow (tests.test_e05_hidden_randomized_and_ro.TestE05HiddenRandomizedAndReadOnly.test_hidden_randomized_prefixes_weights_voids_and_late_overflow)
+Dynamically generate unpredictable waybill prefixes & random cargo mixes at evaluation time, ... ok
+test_verifier_ro_strictly_rejects_insert_update_delete (tests.test_e05_hidden_randomized_and_ro.TestE05HiddenRandomizedAndReadOnly.test_verifier_ro_strictly_rejects_insert_update_delete)
+Read-only role verifier_ro must allow SELECT and strictly reject INSERT, UPDATE, and DELETE. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 22.905s
+
+OK

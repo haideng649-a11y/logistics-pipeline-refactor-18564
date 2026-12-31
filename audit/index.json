@@ -1,0 +1,1144 @@
+{
+  "project": "logistics-pipeline-refactor-18564",
+  "problem_code": "09551",
+  "order_id": 18564,
+  "generated_utc": "2026-12-31T01:16:49Z",
+  "verified_runtime": "linux/aarch64 (Python 3.12.8, db_backend=postgresql, sqlite=3.40.1)",
+  "container_spec": "Dockerfile + compose.yaml pinned by multi-arch RepoDigest (python:3.12.8-slim-bookworm, postgres:16.6-alpine3.20, redis:7.2-alpine; internal: true; UID 1000; 39 offline wheels in vendor/SHA256SUMS)",
+  "summary": {
+    "seed": 18564,
+    "canonical_seed_sha256": "e6c2b81bff47a26ccf3c0ed59c35c3bf5f1dcbfdd4d36a51e3e0285d033a6527",
+    "total_seeded_waybills": 12000,
+    "total_seeded_scan_packets": 36000,
+    "nop_reward": 0,
+    "nop_exit_code": 1,
+    "reference_reward": 1,
+    "reference_exit_code": 0,
+    "cold_runs_3x_identical": true,
+    "cold_runs_canonical_digest": "262e03d282450c11f38f7d9c9d0333f5f8cae989cc4315e42752dcc12cb6775a",
+    "targeted_business_mutants_killed": 8,
+    "targeted_business_mutants_total": 8,
+    "mutation_total": 30,
+    "mutation_killed": 30,
+    "mutation_harness_errors": 0,
+    "mutation_kill_rate": 1.0,
+    "anticheat_probes_passed": 7,
+    "anticheat_probes_total": 7,
+    "measured_external_connect_attempts": 0,
+    "blind_model_trial": {
+      "status": "pending_host_blind_llm_trial",
+      "note": "Deterministic M1..M5 checkpoints recorded honestly with tokens=0; run host blind trial to populate real LLM token telemetry."
+    },
+    "tracked_files_count": 123
+  },
+  "manifest_root_sha256": "3cd7862b6dcf8dddba5c600085cf20e3b2739e5c55246dfe0b4e8b99cba6d832",
+  "files": [
+    {
+      "path": "Dockerfile",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 2028,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "08ac20b8dbc71feb94a806ebbdc58768df124417bbbb296f9101faa498b98714"
+    },
+    {
+      "path": "LICENSE_AND_PROVENANCE.md",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 6101,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "564cdf43eb92daa7625e4c09daed670a53c2c9eecd570f74ffd0d7baa89ad98e"
+    },
+    {
+      "path": "README.md",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 4532,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "9a21403fd7e0afe140ce110b1e6d2d86d01f453eb5615c123090b60b57499b9a"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 3693,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "e868ffef27deb5e3d225bcb44cbd8cd8a6745995b89c9a3d18a3f1c92d752c72"
+    },
+    {
+      "path": "audit/anti_cheat_audit.md",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 1242,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "2cbcbff7f97608c11aaa298a34244797a2024dddbfd3a9963e073c1e4f91dbb1"
+    },
+    {
+      "path": "audit/anticheat_report.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 1509,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "0cb21d2fda444a0166a4744817c4666e3d1e125f80dc337ef52546edb8e1ee82"
+    },
+    {
+      "path": "audit/baseline_fail.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 2459,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 1,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "283f8fbac5790c5e1e738d2a162bcfcbec3a35e46607faaba4d22c774e621560"
+    },
+    {
+      "path": "audit/cold_runs.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 1115,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "ac04fbb2a01a488b7520805bdc77bd60b20ea4109064f01cca774045567daa8d"
+    },
+    {
+      "path": "audit/e01_dedup_void.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 347,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "4eabf295dae50f2c288333e54920991999a3774692c185066c97fac17c3f57cc"
+    },
+    {
+      "path": "audit/e02_late_overflow.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 428,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "74baae1bb586512b02632404838a92534ed55c7739fa5ddea3dfc872cb0526da"
+    },
+    {
+      "path": "audit/e03_atomic_read.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 362,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "00d7710fcbf0a342fc9dd17e167b1b3fb8483cd7c8ba541d809f700909dea7d5"
+    },
+    {
+      "path": "audit/e04_crash_resume.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 362,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "123901b7c8810a7cd06333544e1ed5d9aae14143b134f0971f3c34b18fbb2946"
+    },
+    {
+      "path": "audit/e05_hidden_generalize.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 237,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "ce570e7257ddb07af4125857fe644ee649085e1e382be6a5bba6ea10517cd83a"
+    },
+    {
+      "path": "audit/e06_mutation_gate.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 390,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "4d65453eeb8ea3fffde480b536f75d877d72f1dc9a7c2376fb1001da4866832e"
+    },
+    {
+      "path": "audit/empty_fail.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 2459,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 1,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "283f8fbac5790c5e1e738d2a162bcfcbec3a35e46607faaba4d22c774e621560"
+    },
+    {
+      "path": "audit/logs/01_s0_seed_and_migration_check.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 1552,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "7f27ad24d2c9a73bcd40f5f10d43113924047c0c3e336112de40a756307692ab"
+    },
+    {
+      "path": "audit/logs/02_nop_baseline.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 6775,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 1,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "3524ca9360df6c3e73e29a7b703d9fc29183f32e3d92dc3bb19cf102cd308af8"
+    },
+    {
+      "path": "audit/logs/03_reference_pass.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 6639,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "a4c32958f8ee683eca18c33ed7ffe6838dc44c7b04f4d6d99cd4a4ddc62d7565"
+    },
+    {
+      "path": "audit/logs/04_mutation_gate.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 499,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "ad674f735802c5cb873c6d6e5a69a6db79dec6da14be3372971bc00dcb131ca8"
+    },
+    {
+      "path": "audit/logs/05_anticheat_probes.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 362,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "b8fe6f56b058f6b3a10327f2dc896ec416cc42b43e5a57780aee0fb6e11e10bb"
+    },
+    {
+      "path": "audit/logs/06_milestones_dag.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 651,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "885e810688de67a56aa1874599f81c1acfec3c8918c500ff25ac1376793bb400"
+    },
+    {
+      "path": "audit/logs/07_trial_telemetry_audit.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 710,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "b8198597dbf6826316d51ea643ae3fb7a7b201d86d69ef656d5e5a7c968e32ce"
+    },
+    {
+      "path": "audit/logs/08_license_and_supply_chain.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 666,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "9e3aab47d222a79cbad0cb969215b85584dead336ae9d58440c2597c6abcedc5"
+    },
+    {
+      "path": "audit/logs/09_cold_runs_3x.log",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 979,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "e447a9bb80e9fec0f149d9daa207c243c6654fcfce9cb05aa658cda32a783206"
+    },
+    {
+      "path": "audit/model_trial.jsonl",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 1720,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "a1b693421aa748f3e71c2fb9ec7cc0ebda3c6fa1ec5c25c4afc86d8102504a52"
+    },
+    {
+      "path": "audit/mutation_report.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 21131,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "c0076eac4639058a84d047607b6d9638dfb2dab6fe5210b80aad21ad4ec84236"
+    },
+    {
+      "path": "audit/ref_pass.json",
+      "category": "verification_evidence_and_logs",
+      "size_bytes": 252,
+      "generated_by": "bash scripts/verify.sh --seed 18564",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "5d7984545992640dcd4938fce5fbe5df952ff21a262c77a026d666d7d74eab60"
+    },
+    {
+      "path": "compose.yaml",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 5696,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "54abe6d3a4a028e00db9a68b73d9897159baf924421e7976aa0d760a2f62df32"
+    },
+    {
+      "path": "docker-compose.yml",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 5696,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "54abe6d3a4a028e00db9a68b73d9897159baf924421e7976aa0d760a2f62df32"
+    },
+    {
+      "path": "instruction.md",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 10093,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "ca3b1af454989069cd0efadd63c7e410662902def64fde7d019d63242542f5c3"
+    },
+    {
+      "path": "milestones/check_m1.sh",
+      "category": "milestone_dag_and_checkpoints",
+      "size_bytes": 422,
+      "generated_by": "python3 scripts/check_milestones.py",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "63cb4f35820829d695170bee8f1d6b8812cae76f3eea8a67fb8ab2a17cc75715"
+    },
+    {
+      "path": "milestones/check_m2.sh",
+      "category": "milestone_dag_and_checkpoints",
+      "size_bytes": 530,
+      "generated_by": "python3 scripts/check_milestones.py",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "12e93f94dfbc1d651c88c39bb25196096e48ec43dd751fe8144ac38082dda5d3"
+    },
+    {
+      "path": "milestones/check_m3.sh",
+      "category": "milestone_dag_and_checkpoints",
+      "size_bytes": 664,
+      "generated_by": "python3 scripts/check_milestones.py",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "0138e998714d71b84a90583123e8b78ff604050c5a031d0a1b313ac11a033b69"
+    },
+    {
+      "path": "milestones/check_m4.sh",
+      "category": "milestone_dag_and_checkpoints",
+      "size_bytes": 559,
+      "generated_by": "python3 scripts/check_milestones.py",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "50bddd27bf9fa66366d087861edc2568fe04635ea8bbeedf0297a1aa70a6a1d8"
+    },
+    {
+      "path": "milestones/check_m5.sh",
+      "category": "milestone_dag_and_checkpoints",
+      "size_bytes": 474,
+      "generated_by": "python3 scripts/check_milestones.py",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "e4e4a093504e53e97c6f4d014d33e52f11b2572d26a002b3fd22d1d73498511b"
+    },
+    {
+      "path": "milestones/checkpoints.json",
+      "category": "milestone_dag_and_checkpoints",
+      "size_bytes": 1640,
+      "generated_by": "python3 scripts/check_milestones.py",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "8a6a89a5aeccb37001b5c59048b3fb5c06d5996f2b50a0f9d010f50d5553d282"
+    },
+    {
+      "path": "milestones/dag.json",
+      "category": "milestone_dag_and_checkpoints",
+      "size_bytes": 2892,
+      "generated_by": "python3 scripts/check_milestones.py",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "a6f9956fbad5d3b92d7c61b18cd68c9e65e6e59368d2975022a28bf60c0425e9"
+    },
+    {
+      "path": "milestones/dag.mmd",
+      "category": "milestone_dag_and_checkpoints",
+      "size_bytes": 406,
+      "generated_by": "python3 scripts/check_milestones.py",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "dc168d61fa2666dd09b0d6695ffe204d9dd975c03145d25c88ad0548a0f0a7af"
+    },
+    {
+      "path": "requirements.lock",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 660,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "d3e88447e195deaf0dbd9eda587b27005108aad21189dc35fc05f8a68cb96224"
+    },
+    {
+      "path": "scripts/audit_trial.py",
+      "category": "verification_and_audit_scripts",
+      "size_bytes": 5918,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "2c3b960b9135bc412f480d383e664da421bb96cc7ca449a1fb08db541cecb0e7"
+    },
+    {
+      "path": "scripts/check_licenses.py",
+      "category": "verification_and_audit_scripts",
+      "size_bytes": 5768,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "3468c1deda6b8fda6e8782619e44ad52c96c8e48992a2caa78899cca6ff6ef8e"
+    },
+    {
+      "path": "scripts/check_milestones.py",
+      "category": "verification_and_audit_scripts",
+      "size_bytes": 5627,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "844f6abdccd7d301a68c2970eb2337f400d90ac6948e6eb057d36f6725f451dc"
+    },
+    {
+      "path": "scripts/reproduce_all.py",
+      "category": "verification_and_audit_scripts",
+      "size_bytes": 43257,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "fd44e41e3cc0b95ba1539e973478ac3155abc0f5af283e9404baef584aab1154"
+    },
+    {
+      "path": "scripts/run_anticheat.py",
+      "category": "verification_and_audit_scripts",
+      "size_bytes": 14324,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "f793f154815cd332a07c407080ca0a5cc01caad914611b37fe206c1f7b1e028e"
+    },
+    {
+      "path": "scripts/run_mutation.py",
+      "category": "verification_and_audit_scripts",
+      "size_bytes": 22792,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "dee0281438874caf902f12beacd56d9f2e239ddf8baf7f188f6c1bcf4988adf3"
+    },
+    {
+      "path": "scripts/verify.sh",
+      "category": "verification_and_audit_scripts",
+      "size_bytes": 683,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "81128d02142ab2a9991907516eefe358537f58141b2d2588c52054fc4e42739d"
+    },
+    {
+      "path": "setup.cfg",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 231,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "bfe763ab1da64ace31f5197c82170c56ca1dfbd06f6b07d6aa54a4590f38f09f"
+    },
+    {
+      "path": "solution/app/dispatch_api/service.py",
+      "category": "reference_solution",
+      "size_bytes": 4088,
+      "generated_by": "static_authoring (verified reference reward=1)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "eef1442140212250896155906a3bdb13471d9797eb8a78fedb651c19ec342722"
+    },
+    {
+      "path": "solution/app/ingest/consumer.py",
+      "category": "reference_solution",
+      "size_bytes": 9655,
+      "generated_by": "static_authoring (verified reference reward=1)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "1834a09e4fa36fd2f5966749240805e66ba48c0847e8aacaf5d4523b77b7e54f"
+    },
+    {
+      "path": "solution/app/pipeline/backfill.py",
+      "category": "reference_solution",
+      "size_bytes": 6768,
+      "generated_by": "static_authoring (verified reference reward=1)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "6890cf84f0340dc7fbfd5d7f21bb8f54928e3ccaee705851d7b41d81c694556c"
+    },
+    {
+      "path": "solution/app/pipeline/reducer.py",
+      "category": "reference_solution",
+      "size_bytes": 16205,
+      "generated_by": "static_authoring (verified reference reward=1)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "59683af986e29fcb3b73f3e6d1e9896867029e2a8d11d224828af5d2e486ff3f"
+    },
+    {
+      "path": "solution/solve.sh",
+      "category": "reference_solution",
+      "size_bytes": 818,
+      "generated_by": "static_authoring (verified reference reward=1)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "4f54fd7bd5d29cb3c0005ab8994c290bf3d863c67e3e48b6eff9f7ed8214e774"
+    },
+    {
+      "path": "task.toml",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 919,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "f6c66dd162089aef11358c896572236ca9cfe255b281466d00ab7301d00ee96f"
+    },
+    {
+      "path": "tests/__init__.py",
+      "category": "blackbox_verifier_suite",
+      "size_bytes": 104,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "20b35ea76082da44bad159d50adf90e9c173b27c8b871344fad165c72bb8aa00"
+    },
+    {
+      "path": "tests/_helpers.py",
+      "category": "blackbox_verifier_suite",
+      "size_bytes": 9138,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "21b2fada092081d837f250554c32c86bfb8f9bc571eb03039cdb5b7cb2f1fdf9"
+    },
+    {
+      "path": "tests/test.sh",
+      "category": "blackbox_verifier_suite",
+      "size_bytes": 1889,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "961384ca2b06377e60153cbeb57d7e6d9b38dc4bb43a50b06198f18b84e2d788"
+    },
+    {
+      "path": "tests/test_e01_dedup_and_void.py",
+      "category": "blackbox_verifier_suite",
+      "size_bytes": 12006,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "0215a34dd6e0c1d45bbd0eca67ceae3995e3a78281214555653def18b42ebcf0"
+    },
+    {
+      "path": "tests/test_e02_late_overflow_and_boundary.py",
+      "category": "blackbox_verifier_suite",
+      "size_bytes": 10826,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "fbcbcb235ac9d79769d09967a2b9540c1c52724a2b09fa5ed7cefb10ce7104e4"
+    },
+    {
+      "path": "tests/test_e03_atomic_pointer_concurrency.py",
+      "category": "blackbox_verifier_suite",
+      "size_bytes": 11862,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "b130184a1a507acbbfca4bbf05a8659e38ba7ec20387de4a678f2f6a50b1a4e9"
+    },
+    {
+      "path": "tests/test_e04_crash_sigkill_resume.py",
+      "category": "blackbox_verifier_suite",
+      "size_bytes": 15033,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "a5c147546e00384509e512fa1841134837bcb0ee45fd87579801fca8519221b7"
+    },
+    {
+      "path": "tests/test_e05_hidden_randomized_and_ro.py",
+      "category": "blackbox_verifier_suite",
+      "size_bytes": 10393,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "0fdf719c17a4352be171696a4c07f2cc25dc7e226aa4ccfc6c2b9e33476a6905"
+    },
+    {
+      "path": "vendor/SHA256SUMS",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 4335,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "6724b0a21c9f1a4c8bfbe96b5118e5a71d4e26297e49f8af0361adadb8fb9632"
+    },
+    {
+      "path": "vendor/SQLAlchemy-2.0.36-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 3232191,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "fdf3386a801ea5aba17c6410dd1dc8d39cf454ca2565541b5ac42a84e1e28f53"
+    },
+    {
+      "path": "vendor/SQLAlchemy-2.0.36-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 3243044,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "ac9dfa18ff2a67b09b372d5db8743c27966abf0e5344c555d86cc7199f7ad83a"
+    },
+    {
+      "path": "vendor/alembic-1.14.0-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 233482,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "99bd884ca390466db5e27ffccff1d179ec5c05c965cfefc0607e69f9e411cb25"
+    },
+    {
+      "path": "vendor/annotated_types-0.9.0-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 13501,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0"
+    },
+    {
+      "path": "vendor/anyio-4.16.0-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 134521,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+    },
+    {
+      "path": "vendor/certifi-2026.11.20-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 127913,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    },
+    {
+      "path": "vendor/click-8.5.1-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 126163,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "path": "vendor/fastapi-0.115.6-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 94843,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "e9240b29e36fa8f4bb7290316988e90c381e5092e0cbe84e7818cc3713bcf305"
+    },
+    {
+      "path": "vendor/glob2-0.7-py2.py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 9365,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "8bfa7f4d9292d7874a9d91315d1e872c147d7820306390475fa34784d965bbcf"
+    },
+    {
+      "path": "vendor/greenlet-3.1.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 649064,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "f406b22b7c9a9b4f8aa9d2ab13d6ae0ac3e85c9a809bd590ad53fed2bf70dc79"
+    },
+    {
+      "path": "vendor/greenlet-3.1.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 660105,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "99cfaa2110534e2cf3ba31a7abcac9d328d1d9f1b95beede58294a60348fba36"
+    },
+    {
+      "path": "vendor/h11-0.16.0-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 37515,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "path": "vendor/httpcore-1.0.9-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 78784,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "path": "vendor/httpx-0.28.1-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 73517,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+    },
+    {
+      "path": "vendor/idna-3.22-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 70668,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+    },
+    {
+      "path": "vendor/iniconfig-2.3.1-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 7552,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    {
+      "path": "vendor/junit_xml-1.9-py2.py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 7130,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "ec5ca1a55aefdd76d28fcc0b135251d156c7106fa979686a4b48d62b761b4732"
+    },
+    {
+      "path": "vendor/mako-1.4.3-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 80164,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f"
+    },
+    {
+      "path": "vendor/markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 24363,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "6a45c3d514f2436064db00d7fc8778d888f0236ebfed649b53d13a59e69ad51b"
+    },
+    {
+      "path": "vendor/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 22985,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581"
+    },
+    {
+      "path": "vendor/mutmut-2.5.1-py2.py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 31440,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "975d51ad04cbc8c1f858f05b7f2558f9369aab9963c2cd2f6dabeef262a49e6d"
+    },
+    {
+      "path": "vendor/packaging-26.4-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 140049,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "path": "vendor/parso-0.8.8-py2.py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 107240,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "240c5454e1bd2bcde472260640c1bd2ca64ca208f9e774296275fe9ee231b98c"
+    },
+    {
+      "path": "vendor/pluggy-1.7.0-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 27082,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    },
+    {
+      "path": "vendor/pony-0.7.20-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 319899,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "88eb65c940c6efebdc56d2181dc4e5c89650f993f0b27037bbfb3e07b60696ba"
+    },
+    {
+      "path": "vendor/psycopg-3.2.3-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 197934,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "644d3973fe26908c73d4be746074f6e5224b03c1101d302d9a53bf565ad64907"
+    },
+    {
+      "path": "vendor/psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 4445757,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "cb987f14af7da7c24f803111dbc7392f5070fd350146af3345103f76ea82e339"
+    },
+    {
+      "path": "vendor/psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 4188374,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "64a607e630d9f4b2797f641884e52b9f8e239d35943f51bef817a384ec1678fe"
+    },
+    {
+      "path": "vendor/pydantic-2.10.3-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 456997,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "be04d85bbc7b65651c5f8e6b9976ed9c6f41782a55524cef079a34a0bb82144d"
+    },
+    {
+      "path": "vendor/pydantic_core-2.27.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 1828096,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "15aae984e46de8d376df515f00450d1522077254ef6b7ce189b38ecee7c9677c"
+    },
+    {
+      "path": "vendor/pydantic_core-2.27.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 2161161,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "7597c07fbd11515f654d6ece3d0e4e5093edc30a436c63142d9a4b8e22f19c35"
+    },
+    {
+      "path": "vendor/pytest-8.3.4-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 343083,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "50e16d954148559c9a74109af1eaf0c945ba2d8f30f0a3d3335edde19788b6f6"
+    },
+    {
+      "path": "vendor/redis-5.2.1-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 261502,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "ee7e1056b9aea0f04c6c2ed59452947f34c4940ee025f5dd83e6a6418b6989e4"
+    },
+    {
+      "path": "vendor/setuptools-75.6.0-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 1224032,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "ce74b49e8f7110f9bf04883b730f4765b774ef3ef28f722cce7c273d253aaf7d"
+    },
+    {
+      "path": "vendor/six-1.17.0-py2.py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 11050,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    },
+    {
+      "path": "vendor/starlette-0.41.3-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 73225,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "44cedb2b7c77a9de33a8b74b2b90e9f50d11fcf25d8270ea525ad71a25374ff7"
+    },
+    {
+      "path": "vendor/toml-0.10.2-py2.py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 16588,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "806143ae5bfb6a3c6e736a764057db0e6a0e05e338b5630894a5f779cabb4f9b"
+    },
+    {
+      "path": "vendor/typing_extensions-4.16.0-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 45571,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "path": "vendor/uvicorn-0.32.1-py3-none-any.whl",
+      "category": "offline_dual_arch_wheelhouse",
+      "size_bytes": 63828,
+      "generated_by": "sha256sum -c vendor/SHA256SUMS",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "82ad92fd58da0d12af7482ecdb5f2470a04c9c9a53ced65b9bbb4a205377602e"
+    },
+    {
+      "path": "versions.txt",
+      "category": "harbor_environment_and_docs",
+      "size_bytes": 805,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "64a79f1143b11ab9e13ae6a897e1d26867897efe9d36e7039e207fdc0da37707"
+    },
+    {
+      "path": "workspace/S0/s0_corrupted_manifest.json",
+      "category": "corrupted_baseline_snapshot_s0",
+      "size_bytes": 4616,
+      "generated_by": "python3 workspace/seed_data.py --seed 18564 --write-s0",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "c2c9759192bb2fed77a946690d5af9f86692608fcbda7c15d7ee842aae6b31d2"
+    },
+    {
+      "path": "workspace/__init__.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 83,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "e63659aab27a41fd0fbd6d5be61438a8757567f3f65f69e96d678fb9e86905f3"
+    },
+    {
+      "path": "workspace/common/__init__.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 55,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "50424482752399f43cf297332b156154d0b402480d8e70ace09bd97c793f4f2a"
+    },
+    {
+      "path": "workspace/common/db.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 9719,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "eb21bf5ea74b8780afdd920a76dd328f90b5d012c91fe419e9a0384ffe5a4939"
+    },
+    {
+      "path": "workspace/common/streams.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 10473,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "021f5490cd1ba8f95ff2a365ce324bfb1cf62bc38f4bd707178a304ae376f382"
+    },
+    {
+      "path": "workspace/dispatch_api/__init__.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 68,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "9c5a8cba5607fe952ab8931842e035471dc36b5a36d69ce3423a8ce5b72c9aae"
+    },
+    {
+      "path": "workspace/dispatch_api/app.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 1085,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "08d8f51175a8151b37459ed08af4b7db11519623cc6892e2b4e0908e2cbe67c0"
+    },
+    {
+      "path": "workspace/dispatch_api/schemas.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 2897,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "429da89bf82664eac9337f8fe0fc53fe724d3a8d1f3a17c13225a406326f51bb"
+    },
+    {
+      "path": "workspace/dispatch_api/server.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 3454,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "8c57b25a9b0ed8fe3bf266c626497218e6f0fc565cedf4666c890529502a72e6"
+    },
+    {
+      "path": "workspace/dispatch_api/service.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 3310,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "0cb0abf73aa0db370adcef0997c9bc7427e6f5c916a61f55997ce3e6841d8853"
+    },
+    {
+      "path": "workspace/ingest/__init__.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 49,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "6d2e69320e646e39bd5905370bc8b1234aa65eca477fa9712e928bdfe35f764a"
+    },
+    {
+      "path": "workspace/ingest/consumer.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 4481,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "0bc7b4367e718fadf8c602fc2a48be297c8b7f7229dbbfc61459805bd4a79e52"
+    },
+    {
+      "path": "workspace/migrations/001_fleet_and_raw_events.sql",
+      "category": "sql_migration",
+      "size_bytes": 2138,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "6be0545995cf425ca4a35fbf8f6aac29ebbf5de5ef93fbb9fdbdf543bc6d9964"
+    },
+    {
+      "path": "workspace/migrations/002_manifest_snapshots.sql",
+      "category": "sql_migration",
+      "size_bytes": 1795,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "e053ce7fabcd0752c9e46a89b1d4127e94ab7f66ffab865d84591cfff46483e3"
+    },
+    {
+      "path": "workspace/migrations/003_backfill_checkpoints.sql",
+      "category": "sql_migration",
+      "size_bytes": 446,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "dc975ab77af20f3a0dadf5f790b985602bc247addaa63e7be23d5ef16cbe78a2"
+    },
+    {
+      "path": "workspace/migrations/init_roles.sql",
+      "category": "sql_migration",
+      "size_bytes": 1003,
+      "generated_by": "static_authoring",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "c5a3b85a90928b21d8bf634f35694938c31cb0b1ac428464a0fd1de8bbd29db8"
+    },
+    {
+      "path": "workspace/pipeline/__init__.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 74,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "174c8951227d528dd2556a6d7742b33fa3c6b004dbd00fe263275a8cdd81fa40"
+    },
+    {
+      "path": "workspace/pipeline/backfill.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 5745,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "77aa421be86ac714c51ef8d4f3741011bcc2db5ac8b2aab5a068053d19f35649"
+    },
+    {
+      "path": "workspace/pipeline/reducer.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 9370,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "8b5dd1a64f57ab884cecce0039791a7cd57e713d7608dff099b8a269ab071da6"
+    },
+    {
+      "path": "workspace/pipeline/worker.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 1446,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "5700ef796510df99bc46c0816e86f5d5e77b7acffd57d2d5121bd18ff064fc36"
+    },
+    {
+      "path": "workspace/seed_data.py",
+      "category": "candidate_starter_workspace",
+      "size_bytes": 20200,
+      "generated_by": "static_authoring (verified nop reward=0)",
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-31T01:16:49Z",
+      "sha256": "546873b3fc4767aaeefe4c828fc82ad9ca539c42dbccbf1d84f80f7d33e03812"
+    }
+  ]
+}

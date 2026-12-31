@@ -1,0 +1,30 @@
+{
+  "project": "logistics-pipeline-refactor-18564",
+  "checkpoints": {
+    "M1": {
+      "script": "milestones/check_m1.sh",
+      "test_target": "tests.test_e01_dedup_and_void",
+      "required_assertions": ["WB-9551-A == 1800 kg (3 pallets)", "quarantined_scan_events == 9999 kg conflict"]
+    },
+    "M2": {
+      "script": "milestones/check_m2.sh",
+      "test_target": "tests.test_e02_late_overflow_and_boundary.TestE02LateOverflowAndBoundary.test_full_12000_waybills_conservation_and_unsplittable_invariant",
+      "required_assertions": ["12000 waybills conserved", "zero W00 processing-time leakage"]
+    },
+    "M3": {
+      "script": "milestones/check_m3.sh",
+      "test_target": "tests.test_e03_atomic_pointer_concurrency.TestE03AtomicPointerConcurrency.test_tampered_manifest_row_detected_against_pointer_digest",
+      "required_assertions": ["active_manifest_pointer atomic snapshot", "digest tamper rejected"]
+    },
+    "M4": {
+      "script": "milestones/check_m4.sh",
+      "test_target": "tests.test_e02_late_overflow_and_boundary.TestE02LateOverflowAndBoundary.test_public_case2_boundary_trk07_and_late_overflow_rev002+tests.test_e04_crash_sigkill_resume",
+      "required_assertions": ["TRK-07=5000, TRK-08=4000, TRK-09=1400, B+C+D=5400", "SIGKILL pre_commit & post_commit_pre_ack resume"]
+    },
+    "M5": {
+      "script": "milestones/check_m5.sh",
+      "test_target": "tests.test_e03_atomic_pointer_concurrency+tests.test_e05_hidden_randomized_and_ro",
+      "required_assertions": ["20 concurrent HTTP pollers atomic rev_001/rev_002", "verifier_ro rejects writes", "hidden randomized WB-HID-* match"]
+    }
+  }
+}

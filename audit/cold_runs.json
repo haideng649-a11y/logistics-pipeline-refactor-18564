@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-12-31T01:16:48Z",
+  "seed": 18564,
+  "cold_runs_count": 3,
+  "all_3_runs_bit_identical": true,
+  "canonical_global_business_digest_sha256": "262e03d282450c11f38f7d9c9d0333f5f8cae989cc4315e42752dcc12cb6775a",
+  "runs": [
+    {
+      "wave_count": 65,
+      "total_waybills": 12000,
+      "total_pallets": 39664,
+      "total_weight_kg": 8907700,
+      "global_business_digest_sha256": "262e03d282450c11f38f7d9c9d0333f5f8cae989cc4315e42752dcc12cb6775a",
+      "run_index": 1,
+      "duration_ms": 9997
+    },
+    {
+      "wave_count": 65,
+      "total_waybills": 12000,
+      "total_pallets": 39664,
+      "total_weight_kg": 8907700,
+      "global_business_digest_sha256": "262e03d282450c11f38f7d9c9d0333f5f8cae989cc4315e42752dcc12cb6775a",
+      "run_index": 2,
+      "duration_ms": 14571
+    },
+    {
+      "wave_count": 65,
+      "total_waybills": 12000,
+      "total_pallets": 39664,
+      "total_weight_kg": 8907700,
+      "global_business_digest_sha256": "262e03d282450c11f38f7d9c9d0333f5f8cae989cc4315e42752dcc12cb6775a",
+      "run_index": 3,
+      "duration_ms": 10448
+    }
+  ]
+}

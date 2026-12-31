@@ -1,0 +1,11 @@
+{
+  "stage": "E05",
+  "timestamp_utc": "2026-12-31T00:58:03Z",
+  "verifier_ro_write_rejected": true,
+  "hidden_dynamic_prefixes_matched_1_to_1": true,
+  "positive": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_ms": 2490
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "stage": "E06",
+  "timestamp_utc": "2026-12-31T01:13:53Z",
+  "nop_failed_as_expected": true,
+  "reference_passed": true,
+  "targeted_business_mutants_killed": 8,
+  "targeted_business_mutants_total": 8,
+  "total_mutants": 30,
+  "killed_mutants": 30,
+  "harness_error_mutants": 0,
+  "kill_rate": 1.0,
+  "anticheat_probes_passed": 7,
+  "anticheat_probes_total": 7,
+  "gate_passed": true
+}

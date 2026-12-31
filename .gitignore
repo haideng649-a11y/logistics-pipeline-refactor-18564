@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mutmut-cache
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+.DS_Store

@@ -1,0 +1,187 @@
+services:
+  postgres:
+    image: postgres:16.6-alpine3.20@sha256:1e59919c179e296eaf3cc701f4d50bab5c393d7ed9746c188c9d519489c998dc
+    environment:
+      POSTGRES_USER: harbor_dba
+      POSTGRES_PASSWORD: synthetic_dba_boot_only_pw
+      POSTGRES_DB: logistics_dispatch
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./workspace/migrations/init_roles.sql:/docker-entrypoint-initdb.d/00_init_roles.sql:ro
+    networks:
+      - internal_net
+    cpus: 1.0
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U harbor_dba -d logistics_dispatch"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks:
+      - internal_net
+    cpus: 0.5
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  ingest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: candidate
+    user: "1000:1000"
+    command: ["python3", "workspace/seed_data.py", "--seed", "18564"]
+    environment:
+      DATABASE_URL: postgresql://pipe_rw:synthetic_pipe_rw_pw@postgres:5432/logistics_dispatch
+      REDIS_URL: redis://redis:6379/0
+      PYTHONPATH: /app/workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - internal_net
+    volumes:
+      - ./workspace:/app/workspace
+    cpus: 0.5
+    mem_limit: 1024m
+
+  pipeline-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: candidate
+    user: "1000:1000"
+    command: ["python3", "-m", "pipeline.worker", "--once"]
+    environment:
+      DATABASE_URL: postgresql://pipe_rw:synthetic_pipe_rw_pw@postgres:5432/logistics_dispatch
+      REDIS_URL: redis://redis:6379/0
+      PYTHONPATH: /app/workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - internal_net
+    volumes:
+      - ./workspace:/app/workspace
+    cpus: 0.75
+    mem_limit: 1536m
+
+  dispatch-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: candidate
+    user: "1000:1000"
+    command: ["python3", "-m", "dispatch_api.server", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql://pipe_rw:synthetic_pipe_rw_pw@postgres:5432/logistics_dispatch
+      REDIS_URL: redis://redis:6379/0
+      PYTHONPATH: /app/workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - internal_net
+    volumes:
+      - ./workspace:/app/workspace:ro
+    cpus: 0.5
+    mem_limit: 1024m
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s=socket.create_connection(('127.0.0.1', 8000), 2); s.close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  verifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: verifier
+    user: "1000:1000"
+    environment:
+      DATABASE_URL: postgresql://pipe_rw:synthetic_pipe_rw_pw@postgres:5432/logistics_dispatch
+      VERIFIER_DATABASE_URL: postgresql://verifier_ro:synthetic_verifier_ro_pw@postgres:5432/logistics_dispatch
+      REDIS_URL: redis://redis:6379/0
+      DISPATCH_API_HOST: dispatch-api
+      DISPATCH_API_PORT: "8000"
+      PYTHONPATH: /app/workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      dispatch-api:
+        condition: service_healthy
+    networks:
+      - internal_net
+    volumes:
+      - ./workspace:/app/workspace:ro
+      - ./tests:/app/tests:ro
+      - ./milestones:/app/milestones:ro
+      - ./scripts:/app/scripts:ro
+      - ./audit:/app/audit
+      - ./LICENSE_AND_PROVENANCE.md:/app/LICENSE_AND_PROVENANCE.md:ro
+      - ./THIRD_PARTY_NOTICES.md:/app/THIRD_PARTY_NOTICES.md:ro
+    cpus: 0.75
+    mem_limit: 2048m
+
+  oracle_verifier:
+    profiles: ["oracle"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: verifier
+    user: "1000:1000"
+    command: ["bash", "-c", "cp -r /app/workspace /tmp/oracle_ws && HARBOR_WORKSPACE_DIR=/tmp/oracle_ws bash /app/solution/solve.sh && HARBOR_WORKSPACE_DIR=/tmp/oracle_ws bash /app/tests/test.sh"]
+    environment:
+      DATABASE_URL: postgresql://pipe_rw:synthetic_pipe_rw_pw@postgres:5432/logistics_dispatch
+      VERIFIER_DATABASE_URL: postgresql://verifier_ro:synthetic_verifier_ro_pw@postgres:5432/logistics_dispatch
+      REDIS_URL: redis://redis:6379/0
+      PYTHONPATH: /tmp/oracle_ws
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - internal_net
+    volumes:
+      - ./workspace:/app/workspace:ro
+      - ./solution:/app/solution:ro
+      - ./tests:/app/tests:ro
+      - ./milestones:/app/milestones:ro
+      - ./scripts:/app/scripts:ro
+      - ./vendor:/app/vendor:ro
+      - ./Dockerfile:/app/Dockerfile:ro
+      - ./compose.yaml:/app/compose.yaml:ro
+      - ./docker-compose.yml:/app/docker-compose.yml:ro
+      - ./README.md:/app/README.md:ro
+      - ./instruction.md:/app/instruction.md:ro
+      - ./requirements.lock:/app/requirements.lock:ro
+      - ./versions.txt:/app/versions.txt:ro
+      - ./setup.cfg:/app/setup.cfg:ro
+      - ./task.toml:/app/task.toml:ro
+      - ./audit:/app/audit
+      - ./LICENSE_AND_PROVENANCE.md:/app/LICENSE_AND_PROVENANCE.md:ro
+      - ./THIRD_PARTY_NOTICES.md:/app/THIRD_PARTY_NOTICES.md:ro
+    cpus: 1.0
+    mem_limit: 2048m
+
+networks:
+  internal_net:
+    driver: bridge
+    internal: true
+
+volumes:
+  pgdata:

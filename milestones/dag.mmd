@@ -1,0 +1,12 @@
+flowchart TD
+    M1["M1: Immutable Ledger, Dedup & SCAN_VOID (1800 kg)"]
+    M2["M2: Event-Time Watermark & Unified Ledger Reduction"]
+    M3["M3: Atomic manifest_rev & active_manifest_pointer"]
+    M4["M4: 5000 kg Whole-Waybill Overflow & SIGKILL Checkpoint"]
+    M5["M5: 20-Way Concurrent Read, verifier_ro & Hidden Generalization"]
+
+    M1 --> M2
+    M1 --> M3
+    M2 --> M4
+    M3 --> M4
+    M4 --> M5

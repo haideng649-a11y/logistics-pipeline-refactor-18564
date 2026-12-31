@@ -1,0 +1,21 @@
+{
+  "stage": "E02",
+  "timestamp_utc": "2026-12-31T00:56:32Z",
+  "verified_trucks_kg": {
+    "TRK-07": 5000,
+    "TRK-08": 4000,
+    "TRK-09": 1400
+  },
+  "trk_09_remaining_capacity_kg": 3600,
+  "bcd_conserved_total_kg": 5400,
+  "positive": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_ms": 90464
+  },
+  "negative_broken_baseline": {
+    "failed_as_expected": true,
+    "exit_code": 1,
+    "duration_ms": 38384
+  }
+}

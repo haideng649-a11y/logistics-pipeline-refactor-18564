@@ -1,0 +1,59 @@
+{
+  "project": "logistics-pipeline-refactor-18564",
+  "problem_code": "09551",
+  "schema_version": "1.0",
+  "nodes": [
+    {
+      "id": "M1",
+      "title": "Immutable Event Ledger, (waybill_id, scan_seq, event_type) Dedup, Conflict Quarantine & SCAN_VOID Compensation",
+      "depends_on": [],
+      "checkpoint_script": "milestones/check_m1.sh",
+      "target_modules": ["workspace/ingest/consumer.py"],
+      "rollback_tag": "base-v1",
+      "invariant": "WB-9551-A net == 3 pallets / 1800 kg; duplicate SCAN_IN/SCAN_VOID idempotent; same-key conflicting payload isolated in quarantined_scan_events"
+    },
+    {
+      "id": "M2",
+      "title": "Event-Time Watermark Grouping & Unified Real-Time/Backfill Waybill Reduction",
+      "depends_on": ["M1"],
+      "checkpoint_script": "milestones/check_m2.sh",
+      "target_modules": ["workspace/pipeline/reducer.py"],
+      "rollback_tag": "m1-verified",
+      "invariant": "Cross-midnight 00:12Z/00:15Z late events map strictly by event_ts to W01..W23 (zero W00 processing-time leakage, zero real-time + backfill double counting)"
+    },
+    {
+      "id": "M3",
+      "title": "Immutable Candidate manifest_rev Publication & Atomic active_manifest_pointer Switching",
+      "depends_on": ["M1"],
+      "checkpoint_script": "milestones/check_m3.sh",
+      "target_modules": ["workspace/pipeline/reducer.py", "workspace/dispatch_api/service.py"],
+      "rollback_tag": "m1-verified",
+      "invariant": "Candidate manifest_rev rows and active_manifest_pointer flip in one DB transaction; GET /api/v1/dispatch/manifest verifies pointer digest_sha256"
+    },
+    {
+      "id": "M4",
+      "title": "Whole-Waybill 5000 kg Boundary/Overflow Conservation & Transactional backfill_checkpoint SIGKILL Resume",
+      "depends_on": ["M2", "M3"],
+      "checkpoint_script": "milestones/check_m4.sh",
+      "target_modules": ["workspace/pipeline/reducer.py", "workspace/pipeline/backfill.py"],
+      "rollback_tag": "m3-verified",
+      "invariant": "TRK-07=5000 kg (0 overflow), TRK-08=4000 kg, TRK-09=1400 kg (rem 3600 kg), B+C+D=5400 kg; pre-commit and post-commit/pre-XACK SIGKILL resume 100% idempotent"
+    },
+    {
+      "id": "M5",
+      "title": "20-Thread Concurrent HTTP Polling, Read-Only verifier_ro Isolation & Hidden Generalization Regression",
+      "depends_on": ["M4"],
+      "checkpoint_script": "milestones/check_m5.sh",
+      "target_modules": ["workspace/ingest/", "workspace/pipeline/", "workspace/dispatch_api/"],
+      "rollback_tag": "solution-v1",
+      "invariant": "20 concurrent pollers see strictly monotonic rev_001/rev_002 snapshots; verifier_ro rejects writes; randomized WB-HID-* prefixes match read-only ledger derivation 1:1"
+    }
+  ],
+  "edges": [
+    {"from": "M1", "to": "M2"},
+    {"from": "M1", "to": "M3"},
+    {"from": "M2", "to": "M4"},
+    {"from": "M3", "to": "M4"},
+    {"from": "M4", "to": "M5"}
+  ]
+}

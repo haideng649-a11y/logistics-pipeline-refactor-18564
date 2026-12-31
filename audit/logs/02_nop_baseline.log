@@ -1,0 +1,91 @@
+# Logistics Pipeline Refactor (#18564) Verification Log: 02_nop_baseline.log
+# Generated UTC: 2026-12-31T00:52:47Z
+
+=== NOP_UNMODIFIED_WORKSPACE ===
+COMMAND: bash tests/test.sh
+EXIT_CODE: 1
+DURATION_MS: 113324
+--- OUTPUT ---
+FFFFFFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+_ TestE01DedupAndVoid.test_idempotent_duplicate_scan_in_and_duplicate_scan_void _
+tests/test_e01_dedup_and_void.py:108: in test_idempotent_duplicate_scan_in_and_duplicate_scan_void
+    self.assertEqual(r2["status"], "DUPLICATE_IGNORED")
+E   AssertionError: 'SKIPPED_WAYBILL_SEEN' != 'DUPLICATE_IGNORED'
+E   - SKIPPED_WAYBILL_SEEN
+E   + DUPLICATE_IGNORED
+_ TestE01DedupAndVoid.test_out_of_order_void_cross_hour_void_full_void_and_orphan_void _
+tests/test_e01_dedup_and_void.py:201: in test_out_of_order_void_cross_hour_void_full_void_and_orphan_void
+    self.assertEqual(manifest["waybills"][0]["waybill_id"], "WB-OOO-01")
+E   AssertionError: 'WB-FULL-VOID' != 'WB-OOO-01'
+E   - WB-FULL-VOID
+E   + WB-OOO-01
+____ TestE01DedupAndVoid.test_public_case1_wb_9551_a_dedup_and_void_1800kg _____
+tests/test_e01_dedup_and_void.py:40: in test_public_case1_wb_9551_a_dedup_and_void_1800kg
+    self.assertNotIn(wb_a["net_weight_kg"], (2400, 4200, 4800, 9999))
+E   AssertionError: 2400 unexpectedly found in (2400, 4200, 4800, 9999)
+_ TestE01DedupAndVoid.test_same_key_conflicting_payload_quarantine_and_input_validation _
+tests/test_e01_dedup_and_void.py:225: in test_same_key_conflicting_payload_quarantine_and_input_validation
+    self.assertEqual(conflict_res["status"], "CONFLICT_QUARANTINED")
+E   AssertionError: 'SKIPPED_WAYBILL_SEEN' != 'CONFLICT_QUARANTINED'
+E   - SKIPPED_WAYBILL_SEEN
+E   + CONFLICT_QUARANTINED
+_ TestE02LateOverflowAndBoundary.test_full_12000_waybills_conservation_and_unsplittable_invariant _
+tests/test_e02_late_overflow_and_boundary.py:105: in test_full_12000_waybills_conservation_and_unsplittable_invariant
+    self.assertLessEqual(trk["loaded_weight_kg"], trk["capacity_kg"])
+E   AssertionError: 143850 not less than or equal to 5000
+_ TestE02LateOverflowAndBoundary.test_oversized_waybill_rejected_and_noop_recompute_keeps_revision _
+tests/test_e02_late_overflow_and_boundary.py:194: in test_oversized_waybill_rejected_and_noop_recompute_keeps_revision
+    self.assertEqual(s_w06["total_weight_kg"], 5700)
+E   AssertionError: 5400 != 5700
+_ TestE02LateOverflowAndBoundary.test_public_case2_boundary_trk07_and_late_overflow_rev002 _
+tests/test_e02_late_overflow_and_boundary.py:40: in test_public_case2_boundary_trk07_and_late_overflow_rev002
+    self.assertEqual(t_rev1["TRK-07"]["loaded_weight_kg"], 5000)
+E   AssertionError: 4900 != 5000
+_ TestE03AtomicPointerConcurrency.test_20_concurrent_http_pollers_observe_only_atomic_rev001_or_rev002 _
+tests/test_e03_atomic_pointer_concurrency.py:240: in test_20_concurrent_http_pollers_observe_only_atomic_rev001_or_rev002
+    self.assertEqual(
+E   AssertionError: Tuples differ: (froz[53 chars]TRK-07', 1900), ('WB-9551-T07A', 'TRK-07', 300[171 chars]028') != (froz[53 chars]TRK-08', 1900), ('WB-9551-T07B', 'TRK-07', 200[170 chars]3a7')
+E   
+E   First differing element 0:
+E   froze[52 chars]TRK-07', 1900), ('WB-9551-T07A', 'TRK-07', 300[33 chars]00)})
+E   froze[52 chars]TRK-08', 1900), ('WB-9551-T07B', 'TRK-07', 200[33 chars]00)})
+E   
+E   Diff is 815 characters long. Set self.maxDiff to None to see it. : Thread 0 observed torn/corrupted snapshot for rev_001
+_ TestE03AtomicPointerConcurrency.test_tampered_manifest_row_detected_against_pointer_digest _
+tests/test_e03_atomic_pointer_concurrency.py:271: in test_tampered_manifest_row_detected_against_pointer_digest
+    self.assertEqual(status, 500, "Tampered manifest row was served without verifying pointer digest_sha256!")
+E   AssertionError: 200 != 500 : Tampered manifest row was served without verifying pointer digest_sha256!
+_ TestE04CrashSigkillResume.test_cross_hour_scan_void_backfill_recomputes_origin_wave _
+tests/test_e04_crash_sigkill_resume.py:359: in test_cross_hour_scan_void_backfill_recomputes_origin_wave
+    self.assertEqual(m["total_weight_kg"], 1000)
+E   AssertionError: 1500 != 1000
+_ TestE04CrashSigkillResume.test_sigkill_pre_commit_shard2_and_post_commit_pre_ack_shard3_exact_idempotency _
+tests/test_e04_crash_sigkill_resume.py:243: in test_sigkill_pre_commit_shard2_and_post_commit_pre_ack_shard3_exact_idempotency
+    self.assertEqual(ckpts_after_c1, ["SHARD-01"])
+E   AssertionError: Lists differ: [] != ['SHARD-01']
+E   
+E   Second list contains 1 additional elements.
+E   First extra element 0:
+E   'SHARD-01'
+E   
+E   - []
+E   + ['SHARD-01']
+_ TestE05HiddenRandomizedAndReadOnly.test_hidden_randomized_prefixes_weights_voids_and_late_overflow _
+tests/test_e05_hidden_randomized_and_ro.py:164: in test_hidden_randomized_prefixes_weights_voids_and_late_overflow
+    self.assertEqual(actual["total_waybills"], expected["total_waybills"])
+E   AssertionError: 27 != 26
+=========================== short test summary info ============================
+FAILED tests/test_e01_dedup_and_void.py::TestE01DedupAndVoid::test_idempotent_duplicate_scan_in_and_duplicate_scan_void
+FAILED tests/test_e01_dedup_and_void.py::TestE01DedupAndVoid::test_out_of_order_void_cross_hour_void_full_void_and_orphan_void
+FAILED tests/test_e01_dedup_and_void.py::TestE01DedupAndVoid::test_public_case1_wb_9551_a_dedup_and_void_1800kg
+FAILED tests/test_e01_dedup_and_void.py::TestE01DedupAndVoid::test_same_key_conflicting_payload_quarantine_and_input_validation
+FAILED tests/test_e02_late_overflow_and_boundary.py::TestE02LateOverflowAndBoundary::test_full_12000_waybills_conservation_and_unsplittable_invariant
+FAILED tests/test_e02_late_overflow_and_boundary.py::TestE02LateOverflowAndBoundary::test_oversized_waybill_rejected_and_noop_recompute_keeps_revision
+FAILED tests/test_e02_late_overflow_and_boundary.py::TestE02LateOverflowAndBoundary::test_public_case2_boundary_trk07_and_late_overflow_rev002
+FAILED tests/test_e03_atomic_pointer_concurrency.py::TestE03AtomicPointerConcurrency::test_20_concurrent_http_pollers_observe_only_atomic_rev001_or_rev002
+FAILED tests/test_e03_atomic_pointer_concurrency.py::TestE03AtomicPointerConcurrency::test_tampered_manifest_row_detected_against_pointer_digest
+FAILED tests/test_e04_crash_sigkill_resume.py::TestE04CrashSigkillResume::test_cross_hour_scan_void_backfill_recomputes_origin_wave
+FAILED tests/test_e04_crash_sigkill_resume.py::TestE04CrashSigkillResume::test_sigkill_pre_commit_shard2_and_post_commit_pre_ack_shard3_exact_idempotency
+FAILED tests/test_e05_hidden_randomized_and_ro.py::TestE05HiddenRandomizedAndReadOnly::test_hidden_randomized_prefixes_weights_voids_and_late_overflow
+HARBOR_REWARD=0

@@ -1,0 +1,27 @@
+# Logistics Pipeline Refactor (#18564) Verification Log: 01_s0_seed_and_migration_check.log
+# Generated UTC: 2026-12-31T00:50:53Z
+
+=== S0_SEED_12000_WAYBILLS_36000_PACKETS ===
+COMMAND: /usr/local/bin/python3 /tmp/s0_nop_a9q1usbm/workspace/seed_data.py --seed 18564 --write-s0
+EXIT_CODE: 0
+DURATION_MS: 24347
+--- OUTPUT ---
+{"backfill_packets": 302, "backfill_shards_drained": 301, "backfill_shards_queued": 301, "canonical_seed_sha256": "e6c2b81bff47a26ccf3c0ed59c35c3bf5f1dcbfdd4d36a51e3e0285d033a6527", "realtime_ingest_stats": {"accepted": 11999, "deduped": 23699, "quarantined": 0}, "realtime_packets": 35698, "seed": 18564, "total_scan_packets": 36000, "total_waybills": 12000}
+
+=== NEGATIVE_MISSING_MIGRATION_003 ===
+COMMAND: /usr/local/bin/python3 workspace/seed_data.py
+EXIT_CODE: 1
+DURATION_MS: 2187
+--- OUTPUT ---
+Traceback (most recent call last):
+  File "/tmp/s0_nop_a9q1usbm/ws_bad_mig/seed_data.py", line 563, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/tmp/s0_nop_a9q1usbm/ws_bad_mig/seed_data.py", line 549, in main
+    summary = seed_and_run_pipeline(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/s0_nop_a9q1usbm/ws_bad_mig/seed_data.py", line 442, in seed_and_run_pipeline
+    apply_migrations(conn, WORKSPACE_ROOT / "migrations")
+  File "/tmp/s0_nop_a9q1usbm/ws_bad_mig/common/db.py", line 233, in apply_migrations
+    raise MigrationIntegrityError(f"Mandatory SQL migration missing: {req_name}")
+common.db.MigrationIntegrityError: Mandatory SQL migration missing: 003_backfill_checkpoints.sql
